@@ -1,0 +1,21 @@
+meta {
+  name: Cambiar prioridad (agente)
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/api/tickets/{{ticketId}}/priority
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{agentToken}}
+}
+
+body:json {
+  {
+    "priority": "URGENT"
+  }
+}

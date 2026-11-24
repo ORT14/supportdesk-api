@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: supportdesk-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/supportdesk}
+    username: ${DB_USERNAME:supportdesk}
+    password: ${DB_PASSWORD:supportdesk}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    locations: classpath:db/migration
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+  web:
+    # Mensajes de validación en español, independientemente del navegador.
+    locale: es
+    locale-resolver: fixed
+
+app:
+  jwt:
+    # Obligatorio: mínimo 32 caracteres. En local lo aporta el perfil "dev".
+    secret: ${JWT_SECRET:}
+    issuer: supportdesk-api
+    ttl: 1h
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  # Documentación interactiva; en producción se puede desactivar con API_DOCS_ENABLED=false
+  api-docs:
+    enabled: ${API_DOCS_ENABLED:true}
+  swagger-ui:
+    enabled: ${API_DOCS_ENABLED:true}
+    operations-sorter: method
+    tags-sorter: alpha

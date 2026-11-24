@@ -1,0 +1,22 @@
+meta {
+  name: Nota interna (agente)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/tickets/{{ticketId}}/comments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{agentToken}}
+}
+
+body:json {
+  {
+    "body": "Revisar los logs del servicio de facturación.",
+    "internal": true
+  }
+}

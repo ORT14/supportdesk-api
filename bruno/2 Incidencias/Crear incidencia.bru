@@ -1,0 +1,27 @@
+meta {
+  name: Crear incidencia
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/tickets
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "title": "No puedo descargar la factura",
+    "description": "Al pulsar en Descargar aparece un error 500.",
+    "priority": "HIGH"
+  }
+}
+
+script:post-response {
+  bru.setVar("ticketId", res.body.id);
+}

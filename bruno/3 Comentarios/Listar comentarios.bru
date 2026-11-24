@@ -1,0 +1,19 @@
+meta {
+  name: Listar comentarios
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/tickets/{{ticketId}}/comments
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+docs {
+  El cliente no ve las notas internas; el agente sí.
+}

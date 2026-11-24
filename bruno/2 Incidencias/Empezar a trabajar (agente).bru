@@ -1,0 +1,25 @@
+meta {
+  name: Empezar a trabajar (agente)
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/api/tickets/{{ticketId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{agentToken}}
+}
+
+body:json {
+  {
+    "status": "IN_PROGRESS"
+  }
+}
+
+docs {
+  Si la incidencia no tiene agente, se asigna al agente que la empieza.
+}

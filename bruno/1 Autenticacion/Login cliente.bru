@@ -1,0 +1,26 @@
+meta {
+  name: Login cliente
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "customer@supportdesk.local",
+    "password": "Customer123!"
+  }
+}
+
+script:post-response {
+  bru.setVar("customerToken", res.body.accessToken);
+}
+
+docs {
+  Guarda el token en la variable customerToken para el resto de peticiones.
+}

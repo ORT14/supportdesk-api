@@ -1,0 +1,38 @@
+# Entorno local completo: PostgreSQL + API con datos de demostración.
+#   docker compose up --build
+# API en http://localhost:8080 y documentación en http://localhost:8080/swagger-ui.html
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: supportdesk
+      POSTGRES_USER: supportdesk
+      POSTGRES_PASSWORD: supportdesk
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U supportdesk -d supportdesk"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    image: supportdesk-api:latest
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      DB_URL: jdbc:postgresql://db:5432/supportdesk
+      DB_USERNAME: supportdesk
+      DB_PASSWORD: supportdesk
+      # Secreto solo para desarrollo. Defínelo en un fichero .env para cambiarlo.
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me-0123456789abcdef}
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:

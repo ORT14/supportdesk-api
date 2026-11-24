@@ -1,0 +1,22 @@
+meta {
+  name: Login agente
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "agent@supportdesk.local",
+    "password": "Agent123!"
+  }
+}
+
+script:post-response {
+  bru.setVar("agentToken", res.body.accessToken);
+}
